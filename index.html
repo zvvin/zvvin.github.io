@@ -2,109 +2,420 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>四川职高一诊复习｜数学例题全解析</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 四川职高一诊｜全科复习题库</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{background:#0f172a;color:#e2e8f0;padding:20px;max-width:900px;margin:auto}
-.card{background:#1e293b;border-radius:12px;padding:16px;margin:14px 0}
-button{background:#38bdf8;color:#0f172a;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:bold}
-.ans{display:none;margin-top:12px;padding:12px;background:#020617;border-radius:8px;line-height:1.8}
-h1{color:#38bdf8} h2{border-left:4px solid #38bdf8;padding-left:10px}
-a{color:#38bdf8}
+:root{
+  --bg:#0b1220;
+  --card:#141f33;
+  --card2:#1b2b47;
+  --text:#e8edff;
+  --muted:#9fb0d0;
+  --blue:#4f8cff;
+  --green:#35d07f;
+  --orange:#ffb020;
+  --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(circle at top,rgba(79,140,255,.18),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.75;
+}
+header{padding:32px 20px;max-width:1100px;margin:auto}
+.hero{
+  background:linear-gradient(135deg,rgba(79,140,255,.25),rgba(53,208,127,.12));
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:28px;
+}
+h1{margin:0 0 10px;font-size:30px}
+.subtitle{color:var(--muted);margin:0}
+.blessing{
+  margin-top:18px;
+  padding:16px;
+  border-radius:14px;
+  background:rgba(53,208,127,.12);
+  border:1px solid rgba(53,208,127,.25);
+  font-size:18px;
+}
+.container{max-width:1100px;margin:auto;padding:0 20px 60px}
+.toolbar{
+  position:sticky;top:10px;z-index:10;
+  background:rgba(11,18,32,.85);
+  backdrop-filter:blur(12px);
+  padding:14px;border:1px solid var(--border);
+  border-radius:16px;display:flex;flex-wrap:wrap;gap:10px;margin:22px 0;
+}
+input,button{
+  border:1px solid var(--border);
+  background:var(--card2);
+  color:var(--text);
+  border-radius:10px;padding:9px 13px;font-size:14px;
+}
+input{flex:1;min-width:180px}
+button{cursor:pointer}
+button:hover{border-color:var(--blue)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.tab{
+  padding:10px 18px;border-radius:999px;background:var(--card);
+  border:1px solid var(--border);cursor:pointer;
+}
+.tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.section-title{display:flex;align-items:center;gap:10px;margin:30px 0 14px;font-size:22px}
+.section-title .dot{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:18px;margin:14px 0;transition:.2s;
+}
+.card:hover{transform:translateY(-2px);border-color:rgba(79,140,255,.45)}
+.q-head{display:flex;gap:12px;align-items:flex-start}
+.badge{
+  flex:0 0 auto;background:rgba(79,140,255,.18);color:#9cc0ff;
+  padding:3px 9px;border-radius:8px;font-size:12px;margin-top:3px;
+}
+.q{font-weight:600;white-space:pre-wrap}
+.options{margin:10px 0 0 26px;color:#dce6ff}
+.options div{margin:4px 0}
+.toggle{margin-top:14px;background:var(--blue);border:0;color:#fff}
+.panel{
+  display:none;margin-top:14px;padding:15px;background:#08111f;
+  border-radius:12px;border-left:4px solid var(--green);white-space:pre-wrap;
+}
+.panel.show{display:block}
+.answer{color:var(--green);font-weight:700}
+.video{display:inline-block;margin-top:12px;color:#9cc0ff;text-decoration:none;font-size:13px}
+.note{
+  background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.25);
+  padding:14px;border-radius:14px;margin:20px 0;
+}
+.hidden{display:none!important}
+.paper{
+  border:2px solid rgba(79,140,255,.35);
+  background:rgba(20,31,51,.55);
+}
+.paper h3{margin-top:0;color:#9cc0ff}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
+@media(max-width:600px){
+  h1{font-size:23px}.hero{padding:20px}.toolbar{position:static}
+}
 </style>
 </head>
 <body>
-<h1>四川职高｜一诊复习资料</h1>
-<p>数学：完整例题 + 答案 + 解析｜语文、英语：精简。自己编的模拟题，不是官方原卷。</p>
 
-<h2>数学</h2>
+<header>
+  <div class="hero">
+    <h1>2027 四川职高一诊｜全科复习题库</h1>
+    <p class="subtitle">完整模拟卷 + 预测例题 + 详细解析</p>
+    <div class="blessing">
+      祝你考试顺利呀，好好学习，不要天天熬夜了，早点休息。
+    </div>
+  </div>
+</header>
 
-<div class="card">
-<p>1. 已知 A={1,2,3,4}，B={2,4,6}，则 A∩B=？</p>
-<p>A. {2,4}　B. {1,3}　C. {1,2,3,4,6}　D. {6}</p>
-<button onclick="this.nextElementSibling.style.display='block'">看答案解析</button>
-<div class="ans">答案：A。两个集合都有的元素就是 2、4，所以 A∩B={2,4}。</div>
+<div class="container">
+
+  <div class="note">
+    这里面的整套卷子是我自己出的模拟卷，不是官方真题，也不能保证 2027 一定考。真正的往年真题，要去学科网、菁优网或者找老师拿，之后再补进来。学校自己的一诊范围，一定要问老师，职业技能也要单独复习。
+  </div>
+
+  <div class="toolbar">
+    <input id="search" placeholder="搜索：集合、作文、阅读……">
+    <button id="expandAll">全部展开</button>
+    <button id="collapseAll">全部收起</button>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-cat="all">全部</div>
+    <div class="tab" data-cat="paper">整套模拟卷</div>
+    <div class="tab" data-cat="math">数学预测</div>
+    <div class="tab" data-cat="chinese">语文预测</div>
+    <div class="tab" data-cat="english">英语预测</div>
+  </div>
+
+  <!-- ========== 整套模拟卷 ========== -->
+  <div class="cat" data-cat="paper">
+    <div class="section-title"><span class="dot"></span>一整套完整模拟卷</div>
+
+    <div class="card paper">
+      <h3>语文模拟卷（满分 150）</h3>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">1</span><div class="q">下列词语书写完全正确的一项是？</div></div>
+        <div class="options">
+          <div>A. 按部就班</div>
+          <div>B. 一愁莫展</div>
+          <div>C. 戒娇戒躁</div>
+          <div>D. 再接再励</div>
+        </div>
+        <button class="toggle">答案 + 解析</button>
+        <div class="panel"><span class="answer">A</span>
+B：一筹莫展；C：戒骄戒躁；D：再接再厉。</div>
+      </div>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">2</span><div class="q">下列句子没有语病的一项是？</div></div>
+        <div class="options">
+          <div>A. 通过努力，使成绩提高了。</div>
+          <div>B. 我们应该养成良好的学习习惯。</div>
+          <div>C. 他大概 16 岁左右。</div>
+          <div>D. 我听到了美丽的风景。</div>
+        </div>
+        <button class="toggle">答案 + 解析</button>
+        <div class="panel"><span class="answer">B</span>
+A 缺少主语；C 重复；D 搭配不当，风景不能听。</div>
+      </div>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">3</span><div class="q">“学而不思则罔”中“罔”的意思最接近？</div></div>
+        <div class="options">
+          <div>A. 迷惑</div>
+          <div>B. 快乐</div>
+          <div>C. 奔跑</div>
+          <div>D. 吃饭</div>
+        </div>
+        <button class="toggle">答案 + 解析</button>
+        <div class="panel"><span class="answer">A</span>
+只学习不思考，就会感到迷惑。</div>
+      </div>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">4</span><div class="q">默写：少壮不努力，________。</div></div>
+        <button class="toggle">答案 + 解析</button>
+        <div class="panel"><span class="answer">老大徒伤悲。</span>
+出自《长歌行》。</div>
+      </div>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">5</span><div class="q">作文：以“坚持”为话题，写一篇不少于 600 字的文章，题目自拟。</div></div>
+        <button class="toggle">写作思路 + 范文</button>
+        <div class="panel">题目：坚持，才会有光
+不要因为暂时看不到结果就放弃。学习也是这样，一道题不会，就再做一遍；一次考试没考好，就找出问题继续努力。坚持不是硬撑，还要总结方法。每一点进步，都是慢慢积累出来的。只要不放弃，终会看到希望。
+
+（正式写的时候，再加入自己的真实经历，写够 600 字。）</div>
+      </div>
+    </div>
+
+    <div class="card paper">
+      <h3>数学模拟卷（满分 150）</h3>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">1</span><div class="q">A={1,2,3}，B={2,3,4}，则 A∩B=？</div></div>
+        <div class="options">
+          <div>A. {2,3}</div><div>B. {1,4}</div>
+          <div>C. {1,2,3,4}</div><div>D. {1,2}</div>
+        </div>
+        <button class="toggle">答案 + 解析</button>
+        <div class="panel"><span class="answer">A</span>
+共同元素是 2、3，所以 A∩B={2,3}。</div>
+      </div>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">2</span><div class="q">f(x)=√(x−6) 的定义域是？</div></div>
+        <div class="options">
+          <div>A. x＞6</div><div>B. x≥6</div>
+          <div>C. x＜6</div><div>D. x≤6</div>
+        </div>
+        <button class="toggle">答案 + 解析</button>
+        <div class="panel"><span class="answer">B</span>
+x−6≥0，所以 x≥6。</div>
+      </div>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">3</span><div class="q">x²−7x+12＜0 的解集是？</div></div>
+        <div class="options">
+          <div>A. 3＜x＜4</div><div>B. x＜3</div>
+          <div>C. x＞4</div><div>D. x＜3 或 x＞4</div>
+        </div>
+        <button class="toggle">答案 + 解析</button>
+        <div class="panel"><span class="answer">A</span>
+(x−3)(x−4)＜0，所以 3＜x＜4。</div>
+      </div>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">4</span><div class="q">等差数列 a₁=2，d=4，则 a₄=？</div></div>
+        <button class="toggle">答案 + 解析</button>
+        <div class="panel"><span class="answer">14</span>
+a₄=2+(4−1)×4=2+12=14。</div>
+      </div>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">5</span><div class="q">直线过 (0,5)，斜率为 3，求直线方程。</div></div>
+        <button class="toggle">完整解析</button>
+        <div class="panel"><span class="answer">y=3x+5</span>
+斜截式 y=kx+b，k=3，b=5。一般式：3x−y+5=0。</div>
+      </div>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">6</span><div class="q">等差数列：1，4，7，10……求前 8 项的和。</div></div>
+        <button class="toggle">完整解析</button>
+        <div class="panel"><span class="answer">92</span>
+a₁=1，d=3，a₈=1+7×3=22。
+S₈=8×(1+22)/2=4×23=92。</div>
+      </div>
+    </div>
+
+    <div class="card paper">
+      <h3>英语模拟卷（满分 100）</h3>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">1</span><div class="q">She ___ up early every day.</div></div>
+        <div class="options">
+          <div>A. get</div><div>B. gets</div>
+          <div>C. getting</div><div>D. got</div>
+        </div>
+        <button class="toggle">答案 + 解析</button>
+        <div class="panel"><span class="answer">B</span>
+一般现在时，主语 She，动词用 gets。</div>
+      </div>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">2</span><div class="q">We have a test ___ Friday.</div></div>
+        <div class="options">
+          <div>A. in</div><div>B. on</div>
+          <div>C. at</div><div>D. of</div>
+        </div>
+        <button class="toggle">答案 + 解析</button>
+        <div class="panel"><span class="answer">B</span>
+具体星期前面用 on：on Friday。</div>
+      </div>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">阅读</span><div class="q">My name is Mike. I get up at 7:00. I like math. I want to be a good student. I often read books after dinner.</div></div>
+        <button class="toggle">题目 + 答案 + 翻译</button>
+        <div class="panel">1. What time does Mike get up?
+2. What subject does he like?
+
+<span class="answer">1. At 7:00.　2. Math.</span>
+
+翻译：我叫 Mike，七点起床，我喜欢数学，我想成为一名好学生，晚饭后我经常看书。</div>
+      </div>
+
+      <div class="card">
+        <div class="q-head"><span class="badge">作文</span><div class="q">假如你是 Li Hua，给朋友写一封邮件，说说你的考试计划，不少于 60 词。</div></div>
+        <button class="toggle">范文 + 翻译</button>
+        <div class="panel">Dear friend,
+
+I will have an exam. I will make a study plan. I get up early and review my lessons. I do more exercises and ask teachers for help. I also exercise every day. I hope I can get good grades.
+
+Yours,
+Li Hua
+
+翻译：我马上要考试了，我会制定学习计划，早起复习，多做题，向老师求助，每天运动，希望取得好成绩。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 数学预测 ========== -->
+  <div class="cat" data-cat="math">
+    <div class="section-title"><span class="dot"></span>数学预测例题</div>
+
+    <div class="card" data-key="集合">
+      <div class="q-head"><span class="badge">1</span><div class="q">A={1,2,3,4}，B={2,4,6,8}，则 A∩B=？</div></div>
+      <div class="options"><div>A. {2,4}</div><div>B. {1,3}</div><div>C. {1,2,3,4,6,8}</div><div>D. {6,8}</div></div>
+      <button class="toggle">答案 + 解析</button>
+      <div class="panel"><span class="answer">A</span>共同元素就是 2、4。
+<a class="video" target="_blank" href="https://www.bilibili.com/search?keyword=集合交集基础讲解">B 站：集合交集讲解 →</a></div>
+    </div>
+
+    <div class="card" data-key="充分必要条件">
+      <div class="q-head"><span class="badge">2</span><div class="q">“x＞5”是“x＞2”的什么条件？</div></div>
+      <div class="options"><div>A. 充分不必要</div><div>B. 必要不充分</div><div>C. 充要</div><div>D. 既不充分也不必要</div></div>
+      <button class="toggle">答案 + 解析</button>
+      <div class="panel"><span class="answer">A</span>x＞5 一定推出 x＞2；x＞2 不一定推出 x＞5。</div>
+    </div>
+
+    <div class="card" data-key="向量">
+      <div class="q-head"><span class="badge">3</span><div class="q">a=(3,2)，b=(2,−3)，则 a·b=？</div></div>
+      <div class="options"><div>A. 0</div><div>B. 12</div><div>C. −12</div><div>D. 6</div></div>
+      <button class="toggle">答案 + 解析</button>
+      <div class="panel"><span class="answer">A</span>3×2+2×(−3)=6−6=0，两向量垂直。</div>
+    </div>
+
+    <div class="card" data-key="概率">
+      <div class="q-head"><span class="badge">大题</span><div class="q">袋子里有 3 个红球、2 个白球，随机摸一个，求摸到红球的概率。</div></div>
+      <button class="toggle">完整解析</button>
+      <div class="panel"><span class="answer">3/5</span>一共 5 个球，红球 3 个，P=3/5。</div>
+    </div>
+  </div>
+
+  <!-- ========== 语文预测 ========== -->
+  <div class="cat" data-cat="chinese">
+    <div class="section-title"><span class="dot"></span>语文预测例题</div>
+
+    <div class="card" data-key="作文">
+      <div class="q-head"><span class="badge">作文</span><div class="q">材料：很多事情不是看到希望才去坚持，而是坚持了才会看到希望。写一篇议论文。</div></div>
+      <button class="toggle">写作思路</button>
+      <div class="panel">开头点题 → 坚持让人成长 → 遇到困难不放弃 → 坚持也要讲方法 → 结尾升华。一定要加入自己的真实故事，写够字数。</div>
+    </div>
+
+    <div class="card" data-key="奋斗">
+      <div class="q-head"><span class="badge">作文</span><div class="q">以“奋斗的青春”为主题写一篇文章。</div></div>
+      <button class="toggle">写作思路</button>
+      <div class="panel">青春因奋斗而精彩。认真学习、克服困难、每天进步，都是奋斗。跌倒了就站起来，不要以后后悔。</div>
+    </div>
+  </div>
+
+  <!-- ========== 英语预测 ========== -->
+  <div class="cat" data-cat="english">
+    <div class="section-title"><span class="dot"></span>英语预测例题</div>
+
+    <div class="card" data-key="英语时态">
+      <div class="q-head"><span class="badge">1</span><div class="q">He ___ to school by bike every day.</div></div>
+      <div class="options"><div>A. go</div><div>B. goes</div><div>C. going</div><div>D. went</div></div>
+      <button class="toggle">答案 + 解析</button>
+      <div class="panel"><span class="answer">B</span>every day 用一般现在时，He 后面用 goes。</div>
+    </div>
+
+    <div class="card" data-key="英语阅读">
+      <div class="q-head"><span class="badge">阅读</span><div class="q">A library is a good place to study. Please keep quiet. Do not talk loudly. Put your phone on silent. Return books on time.</div></div>
+      <button class="toggle">题目 + 答案</button>
+      <div class="panel">1. Is the library a good place to study? Yes, it is.
+2. Should we talk loudly? No, we shouldn't.
+图书馆要保持安静，手机静音，按时还书。</div>
+    </div>
+  </div>
+
 </div>
 
-<div class="card">
-<p>2. “x＞3”是“x＞1”的什么条件？</p>
-<p>A. 充分不必要　B. 必要不充分　C. 充要　D. 既不充分也不必要</p>
-<button onclick="this.nextElementSibling.style.display='block'">看答案解析</button>
-<div class="ans">答案：A。x＞3 一定推出 x＞1；但 x=2 满足 x＞1，却不满足 x＞3，所以反过来不成立。</div>
-</div>
+<footer>
+  预测 / 模拟资料｜不是官方真题｜最终以学校老师公布的考试范围为准
+</footer>
 
-<div class="card">
-<p>3. f(x)=√(x−5)，定义域是？</p>
-<p>A. x＞5　B. x≥5　C. x＜5　D. x≤5</p>
-<button onclick="this.nextElementSibling.style.display='block'">看答案解析</button>
-<div class="ans">答案：B。根号里面不能为负：x−5≥0，所以 x≥5。</div>
-</div>
+<script>
+const tabs = document.querySelectorAll('.tab');
+const cats = document.querySelectorAll('.cat');
+const cards = document.querySelectorAll('.card');
+const search = document.getElementById('search');
 
-<div class="card">
-<p>4. 向量 a=(2,1)，b=(1,−2)，则 a·b=？</p>
-<p>A. 0　B. 4　C. −4　D. 3</p>
-<button onclick="this.nextElementSibling.style.display='block'">看答案解析</button>
-<div class="ans">答案：A。a·b=2×1+1×(−2)=2−2=0，说明两向量垂直。</div>
-</div>
+function showCat(name){
+  tabs.forEach(t => t.classList.toggle('active', t.dataset.cat === name));
+  cats.forEach(c => c.classList.toggle('hidden', name !== 'all' && c.dataset.cat !== name));
+}
+tabs.forEach(tab => tab.onclick = () => showCat(tab.dataset.cat));
 
-<div class="card">
-<p>5. x²−5x+6＜0 的解集？</p>
-<p>A. 2＜x＜3　B. x＜2　C. x＞3　D. x＜2 或 x＞3</p>
-<button onclick="this.nextElementSibling.style.display='block'">看答案解析</button>
-<div class="ans">答案：A。(x−2)(x−3)＜0，开口向上，在两根之间，所以 2＜x＜3。</div>
-</div>
+document.querySelectorAll('.toggle').forEach(btn => {
+  btn.onclick = () => btn.nextElementSibling.classList.toggle('show');
+});
 
-<div class="card">
-<p>6. f(x)=3x−2，求 f(4)。</p>
-<button onclick="this.nextElementSibling.style.display='block'">看答案解析</button>
-<div class="ans">f(4)=3×4−2=12−2=10。</div>
-</div>
+document.getElementById('expandAll').onclick = () => {
+  document.querySelectorAll('.panel').forEach(p => p.classList.add('show'));
+};
+document.getElementById('collapseAll').onclick = () => {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('show'));
+};
 
-<div class="card">
-<p>7. 等差数列首项 a₁=2，公差 d=3，求 a₅。</p>
-<button onclick="this.nextElementSibling.style.display='block'">看答案解析</button>
-<div class="ans">aₙ=a₁+(n−1)d；a₅=2+4×3=14。</div>
-</div>
-
-<div class="card">
-<p>8. 直线过点 (0,1)，斜率为 2，求直线方程。</p>
-<button onclick="this.nextElementSibling.style.display='block'">看答案解析</button>
-<div class="ans">y=kx+b，k=2，b=1，所以 y=2x+1，写成 2x−y+1=0。</div>
-</div>
-
-<div class="card">
-<p>9. 解不等式：3x−9＞0。</p>
-<button onclick="this.nextElementSibling.style.display='block'">看答案解析</button>
-<div class="ans">3x＞9，两边除以正数 3，不等号不变：x＞3。</div>
-</div>
-
-<div class="card">
-<p>10. 已知 sinα=3/5，α 在第一象限，求 cosα。</p>
-<button onclick="this.nextElementSibling.style.display='block'">看答案解析</button>
-<div class="ans">sin²α+cos²α=1，cos²α=1−9/25=16/25；第一象限 cos＞0，所以 cosα=4/5。</div>
-</div>
-
-<h2>语文（精简）</h2>
-<div class="card">
-<p>重点：字音字形、病句、成语、文言文实词、默写、现代文阅读、材料作文。</p>
-<p>作文结构：开头点题 → 三个分论点，每个配例子 → 结尾升华。</p>
-<button onclick="this.nextElementSibling.style.display='block'">看一道例题</button>
-<div class="ans">“戒骄戒躁”是正确写法，不要写成“戒娇戒燥”。做题时先看搭配、感情色彩、句子意思。</div>
-</div>
-
-<h2>英语（精简）</h2>
-<div class="card">
-<p>重点：时态、介词、冠词、固定搭配、阅读理解、补全对话、书信写作；四川对口英语不含听力。</p>
-<button onclick="this.nextElementSibling.style.display='block'">看一道例题</button>
-<div class="ans">He ___ to school every day. A. go B. goes C. going D. went。答案 B，主语 He，一般现在时用 goes。</div>
-</div>
-
-<h2>真正的往年卷子</h2>
-<div class="card">
-<p>2025 四川对口数学真题（学科网）：</p>
-<a href="https://m.zxxk.com/soft/53279948.html" target="_blank">点这里打开 2025 真题</a>
-<p>也可以在学科网搜：四川省对口招生统一考试数学。学校自己的一诊范围，一定要再问老师。</p>
-</div>
+search.oninput = function(){
+  const kw = this.value.trim().toLowerCase();
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    card.classList.toggle('hidden', kw && !text.includes(kw));
+  });
+};
+</script>
 </body>
 </html>
